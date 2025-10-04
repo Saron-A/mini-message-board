@@ -33,6 +33,8 @@ app.get("/new", (req, res) => {
 });
 app.post("/new", (req, res) => {
   const { authorName, message } = req.body; // Destructure the form data
+  messages.push({ text: message, user: authorName, added: new Date() }); // Add new message to the array
+  res.redirect("/"); // Redirect to the homepage to see the new message
 });
 
 app.listen(PORT, (err) => {

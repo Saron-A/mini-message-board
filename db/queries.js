@@ -1,4 +1,4 @@
-const pool = require("/pool");
+const pool = require("./pool.js");
 // define queries
 
 const getAllMessages = async () => {
@@ -6,8 +6,12 @@ const getAllMessages = async () => {
   return rows;
 };
 
-const postMessage = async (message) => {
-  await pool.query("INSERT INTO messages VALUES($1)", [message]);
+const postMessage = async (queries) => {
+  const { message, username } = queries;
+  await pool.query("INSERT INTO messages (message, username) VALUES($1, $2)", [
+    message,
+    username,
+  ]);
 };
 
-module.export = { getAllMessages, postMessage };
+module.exports = { getAllMessages, postMessage };
